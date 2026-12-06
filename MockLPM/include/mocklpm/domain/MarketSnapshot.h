@@ -2,6 +2,7 @@
 
 #include <string>
 #include <chrono>
+#include "LiquidityProvider.h"
 
 namespace mocklpm
 {
@@ -12,9 +13,9 @@ namespace mocklpm
 		double bestBid{};
 		double bestAsk{};
 
-		int bestBidProviderId{};
-		int bestAskProviderId{};
+		LiquidityProvider bestBidProvider{};
+		LiquidityProvider bestAskProvider{};
 
-		std::chrono::system_clock::time_point timestamp{};
+		std::chrono::utc_clock::time_point timestamp{};
 	};
 }
