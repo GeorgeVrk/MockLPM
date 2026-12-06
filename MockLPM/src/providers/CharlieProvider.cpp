@@ -21,8 +21,8 @@ namespace mocklpm
 			static std::mt19937 gen(rd());
 
 			std::uniform_int_distribution<> countDist(1, 100);
-			std::uniform_real_distribution<> priceDist(1.0800, 1.1000);
-			std::uniform_real_distribution<> volumeDist(1, 100);
+			std::uniform_real_distribution<> priceDist(1.0820, 1.0980);
+			std::uniform_real_distribution<> volumeDist(10, 150);
 
 			int quoteCount = countDist(gen);
 			quotes.reserve(quoteCount);
