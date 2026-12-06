@@ -27,17 +27,14 @@ namespace mocklpm
 			int quoteCount = countDist(gen);
 			quotes.reserve(quoteCount);
 
-			for (int i = 0; i < quoteCount; i++)
-			{
-				QuoteCharlie quote;
-				quote.askCharlie = priceDist(gen);
-				quote.bidCharlie = quote.askCharlie - 0.0002;
-				quote.askVolumeCharlie = volumeDist(gen);
-				quote.bidVolumeCharlie = volumeDist(gen);
-				quote.symbolCharlie = mocklpm::Symbols::GetSymbol();
+			QuoteCharlie quote;
+			quote.askCharlie = priceDist(gen);
+			quote.bidCharlie = quote.askCharlie - 0.0002;
+			quote.askVolumeCharlie = volumeDist(gen);
+			quote.bidVolumeCharlie = volumeDist(gen);
+			quote.symbolCharlie = mocklpm::Symbols::GetSymbol();
 
-				quotes.push_back(quote);
-			}
+			quotes.push_back(quote);
 		}
 
 		return quotes;

@@ -27,4 +27,19 @@ namespace mocklpm
 
         return listOfSymbols[dist(gen)];
 	}
+
+    std::vector<std::string> Symbols::GetUniqueSymbols(const std::vector<Quote>& quotes)
+    {
+        std::vector<std::string> symbols;
+
+        for (const auto& quote : quotes)
+        {
+            if (std::find(symbols.begin(), symbols.end(), quote.symbol) == symbols.end())
+            {
+                symbols.push_back(quote.symbol);
+            }
+        }
+
+        return symbols;
+    }
 }

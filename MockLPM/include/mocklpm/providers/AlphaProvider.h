@@ -1,6 +1,7 @@
 #pragma once
 
 #include "IProvider.h"
+#include "Windows.h"
 #include "../domain/QuoteAlpha.h"
 
 namespace mocklpm
