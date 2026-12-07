@@ -37,6 +37,7 @@ int main()
 	mocklpm::BetaNormalizer bNormalizer;
 	mocklpm::CharlieNormalizer cNormalizer;
 	mocklpm::MarketAggregator mAggregator;
+	std::vector<mocklpm::MarketSnapshot> mHistoricalSnapshots;
 
 
 	mocklpm::AlphaProvider alphaProvider(true);
@@ -71,6 +72,7 @@ int main()
 
 			if (mSnapshot.has_value())
 			{
+				mHistoricalSnapshots.push_back(mSnapshot.value());
 				cout << "Symbol: " << mSnapshot->symbol << endl;
 				cout << "Best Bid: " << mSnapshot->bestBid << endl;
 				cout << "Best Ask: " << mSnapshot->bestAsk << endl;

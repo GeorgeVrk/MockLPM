@@ -11,5 +11,6 @@ namespace mocklpm
 		public:
 		static std::string GetSymbol();
 		static std::vector<std::string> GetUniqueSymbols(const std::vector<mocklpm::Quote>& quotes);
+		static std::vector<std::string> GetSymbols();
 	};
 }
