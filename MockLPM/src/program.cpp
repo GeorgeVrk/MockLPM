@@ -10,11 +10,9 @@
 #include "../include/mocklpm/domain/MarketAggregator.h"
 #include "../include/mocklpm/helpers/Symbols.h"
 #include <thread>
-#include "../include/mocklpm/helpers/IProgram.h"
+#include "../include/mocklpm/helpers/Program.h"
 
-using namespace std;
-
-namespace mocklpm
+namespace
 {
 	std::atomic<bool> running{ true };
 
@@ -28,25 +26,30 @@ namespace mocklpm
 
 		return FALSE;
 	}
+}
 
-	int IProgram::InitializeApp()
+namespace mocklpm
+{
+	int Program::InitializeApp()
 	{
+		running = true;
+
 		if (!SetConsoleCtrlHandler(ConsoleHandler, TRUE))
 		{
 			std::cerr << "Failed to register console handler\n";
 			return 1;
 		}
 
-		mocklpm::AlphaNormalizer aNormalizer;
-		mocklpm::BetaNormalizer bNormalizer;
-		mocklpm::CharlieNormalizer cNormalizer;
-		mocklpm::MarketAggregator mAggregator;
+		AlphaNormalizer aNormalizer;
+		BetaNormalizer bNormalizer;
+		CharlieNormalizer cNormalizer;
+		MarketAggregator mAggregator;
 		std::vector<mocklpm::MarketSnapshot> mHistoricalSnapshots;
 
 
-		mocklpm::AlphaProvider alphaProvider(true);
-		mocklpm::BetaProvider betaProvider(true);
-		mocklpm::CharlieProvider charlieProvider(true);
+		AlphaProvider alphaProvider(true);
+		BetaProvider betaProvider(true);
+		CharlieProvider charlieProvider(true);
 
 		while (running)
 		{
@@ -76,25 +79,28 @@ namespace mocklpm
 
 				if (mSnapshot.has_value())
 				{
-					mHistoricalSnapshots.push_back(mSnapshot.value());
-					cout << "Symbol: " << mSnapshot->symbol << endl;
-					cout << "Best Bid: " << mSnapshot->bestBid << endl;
-					cout << "Best Ask: " << mSnapshot->bestAsk << endl;
-					cout << "Best Ask Provider Id: " << mSnapshot->bestAskProvider.id << "\t Ask Provider Name: " << mSnapshot->bestAskProvider.name << "\t Ask Provider State: " << mSnapshot->bestAskProvider.isConnected << endl;
-					cout << "Best Bid Provider Id: " << mSnapshot->bestBidProvider.id << "\t Bid Provider Name: " << mSnapshot->bestBidProvider.name << "\t Bid Provider State: " << mSnapshot->bestBidProvider.isConnected << endl;
-					cout << "Timestamp: " << mSnapshot->timestamp << endl;
-					cout << "----------------------" << endl;
+					mHistoricalSnapshots.push_back(*mSnapshot);
+					std::cout << "Symbol: " << mSnapshot->symbol << std::endl;
+					std::cout << "Best Bid: " << mSnapshot->bestBid << std::endl;
+					std::cout << "Best Ask: " << mSnapshot->bestAsk << std::endl;
+					std::cout << "Best Ask Provider Id: " << mSnapshot->bestAskProvider.id << "\t Ask Provider Name: " << mSnapshot->bestAskProvider.name << "\t Ask Provider State: " << mSnapshot->bestAskProvider.isConnected << std::endl;
+					std::cout << "Best Bid Provider Id: " << mSnapshot->bestBidProvider.id << "\t Bid Provider Name: " << mSnapshot->bestBidProvider.name << "\t Bid Provider State: " << mSnapshot->bestBidProvider.isConnected << std::endl;
+					std::cout << "Timestamp: " << mSnapshot->timestamp << std::endl;
+					std::cout << "----------------------" << std::endl;
 				} else
 				{
-					cout << "No market data available\n";
+					std::cout << "No market data available\n";
 					continue;
 				}
 			}
 
-			std::this_thread::sleep_for(std::chrono::milliseconds(rand() % 500));
+			static std::mt19937 gen(std::random_device{}());
+			std::uniform_int_distribution<int> delayDist(100, 500);
+
+			std::this_thread::sleep_for(std::chrono::milliseconds(delayDist(gen)));
 		}
 
-		cout << "\nShutting application down\n";
+		std::cout << "\nShutting application down\n";
 
 		return 0;
 	}

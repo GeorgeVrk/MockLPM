@@ -1,10 +1,10 @@
-#include "../include/mocklpm/helpers/IProgram.h"
+#include "../include/mocklpm/helpers/Program.h"
 
 using namespace std;
 
 int main()
 {
-	mocklpm::IProgram app;
+	mocklpm::Program app;
 
 	return app.InitializeApp();
 }
