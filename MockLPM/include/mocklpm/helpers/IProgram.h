@@ -5,6 +5,7 @@ namespace mocklpm
 	class IProgram
 	{
 		public:
-		int InitializeApp();
+		virtual int InitializeApp() = 0;
+		virtual ~IProgram() = default;
 	};
 }
