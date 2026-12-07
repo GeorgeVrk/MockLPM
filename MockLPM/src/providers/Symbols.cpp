@@ -28,6 +28,22 @@ namespace mocklpm
         return listOfSymbols[dist(gen)];
 	}
 
+    std::vector<std::string> Symbols::GetSymbols() 
+    {
+        static const std::vector<std::string> listOfSymbols
+        {
+            "EUR/USD",
+            "GBP/USD",
+            "GBP/EUR",
+            "JPY/USD",
+            "JPY/EUR",
+            "JPY/GBP",
+            "USD/THB"
+        };
+
+        return listOfSymbols;
+    }
+
     std::vector<std::string> Symbols::GetUniqueSymbols(const std::vector<Quote>& quotes)
     {
         std::vector<std::string> symbols;
