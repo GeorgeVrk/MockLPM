@@ -13,6 +13,9 @@ namespace mocklpm
 		double bestBid{};
 		double bestAsk{};
 
+		double bestBidVolume{};
+		double bestAskVolume{};
+
 		LiquidityProvider bestBidProvider{};
 		LiquidityProvider bestAskProvider{};
 
