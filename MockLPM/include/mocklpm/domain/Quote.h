@@ -18,5 +18,15 @@ namespace mocklpm
         double askVolume{};
 
         std::chrono::system_clock::time_point timestamp{};
+
+		bool operator < (const Quote& other) const
+		{
+			return ask < other.ask;
+		}
+
+		bool operator > (const Quote& other) const
+		{
+			return bid > other.bid;
+		}
 	};
 }

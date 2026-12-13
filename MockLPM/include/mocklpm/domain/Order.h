@@ -6,9 +6,10 @@
 
 namespace mocklpm
 {
-	struct Order
+	class Order
 	{
-		explicit Order();
+		public:
+
 		uint64_t orderId{};
 
 		std::string symbol{};
