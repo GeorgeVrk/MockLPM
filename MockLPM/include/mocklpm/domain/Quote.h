@@ -5,8 +5,9 @@
 
 namespace mocklpm
 {
-	struct Quote
+	class Quote
 	{
+	public:
 		LiquidityProvider provider;
 
 		std::string symbol{};

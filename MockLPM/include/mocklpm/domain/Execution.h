@@ -4,9 +4,9 @@
 
 namespace mocklpm
 {
-	struct Execution
+	class Execution
 	{
-		explicit Execution();
+	public:
 		uint64_t executionId{};
 		uint64_t orderId{};
 		int providerId{};

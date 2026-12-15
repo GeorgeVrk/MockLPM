@@ -8,5 +8,6 @@ namespace mocklpm
 	{
 		public:
 		int InitializeApp() override;
+		int ExecuteOrder(std::vector<Quote>& quotes) override;
 	};
 }

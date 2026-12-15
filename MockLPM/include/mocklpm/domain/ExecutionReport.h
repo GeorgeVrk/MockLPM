@@ -4,15 +4,15 @@
 
 namespace mocklpm
 {
-	struct ExecutionReport
+	class ExecutionReport
 	{
-		explicit ExecutionReport();
-		uint64_t orderId;
-		OrderStatus status{};
-		double requestedVolume{};
-		double filledVolume{};
-		double remainingVolume{};
-		std::vector<Execution> fills{};
-		std::chrono::system_clock::time_point timestamp{};
+		public:
+			uint64_t orderId;
+			OrderStatus status{};
+			double requestedVolume{};
+			double filledVolume{};
+			double remainingVolume{};
+			std::vector<Execution> fills{};
+			std::chrono::system_clock::time_point timestamp{};
 	};
 }

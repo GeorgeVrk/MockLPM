@@ -9,6 +9,8 @@
 #include "../include/mocklpm/helpers/CharlieNormalizer.h"
 #include "../include/mocklpm/domain/MarketAggregator.h"
 #include "../include/mocklpm/helpers/Symbols.h"
+#include "../include/mocklpm/domain/Order.h"
+#include "../include/mocklpm/domain/ExecutionEngine.h"
 #include <thread>
 #include "../include/mocklpm/helpers/Program.h"
 
@@ -97,10 +99,28 @@ namespace mocklpm
 			static std::mt19937 gen(std::random_device{}());
 			std::uniform_int_distribution<int> delayDist(100, 500);
 
+			ExecuteOrder(quotes);
+
 			std::this_thread::sleep_for(std::chrono::milliseconds(delayDist(gen)));
 		}
 
 		std::cout << "\nShutting application down\n";
+
+		return 0;
+	}
+
+	int Program::ExecuteOrder(std::vector<Quote>& quotes)
+	{
+		ExecutionEngine e;
+		Order order;
+		order.side = OrderSide::Buy;
+		order.symbol = "EUR/USD";
+		order.type = OrderType::Market;
+		order.status = OrderStatus::Pending;
+		order.volumeLots = 10;
+		order.limitPrice = 0;
+
+		auto res = e.ExecuteOrder(order, quotes);
 
 		return 0;
 	}

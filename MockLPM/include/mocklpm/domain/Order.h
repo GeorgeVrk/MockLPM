@@ -10,12 +10,14 @@ namespace mocklpm
 	{
 		public:
 
-		uint64_t orderId{};
+		static int orderId;
+		static int getNextId() { return ++orderId; }
 
 		std::string symbol{};
 		OrderSide side{};
 		OrderType type{};
 		double volumeLots{};
+		double priceLots{};
 		std::optional<double> limitPrice{};
 		OrderStatus status{};
 		std::chrono::system_clock::time_point timestamp{};
